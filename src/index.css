@@ -1,0 +1,54 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fa;
+}
+
+h1, h2, h4 {
+  font-weight: 600;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+}
+
+.hero {
+  background: linear-gradient(to right, #007bff, #6610f2);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+  border-radius: 0 0 20px 20px;
+}
+
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+/* Category card hover */
+.category-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Smooth button hover */
+button:hover {
+  opacity: 0.9;
+}
+/* Category cards */
+.card:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Buttons */
+button:hover, .btn:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
