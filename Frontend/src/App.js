@@ -1,16 +1,32 @@
-import React, { useState } from "react";
+// src/App.js
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import NavbarComponent from "./components/NavbarComponent";
 import HomePage from "./pages/HeroSection";
 import ProductsPage from "./pages/ProductsPage";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
 import CartPage from "./pages/CartPage";
-import ContactPage from "./pages/ContactPage"; // ✅ import ContactPage
+import ContactPage from "./pages/ContactPage";
 
 function App() {
   const [cart, setCart] = useState([]);
+  const [products, setProducts] = useState([]);
 
-  // Add product to cart
+  // ✅ Fetch products from backend
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/api/products");
+        setProducts(res.data);
+      } catch (err) {
+        console.error("Error fetching products:", err);
+      }
+    };
+    fetchProducts();
+  }, []);
+
+  // ✅ Add product to cart
   const addToCart = (product) => {
     setCart((prevCart) => {
       const existing = prevCart.find((item) => item.id === product.id);
@@ -24,12 +40,12 @@ function App() {
     });
   };
 
-  // Remove product from cart
+  // ✅ Remove product from cart
   const removeFromCart = (id) => {
     setCart((prevCart) => prevCart.filter((item) => item.id !== id));
   };
 
-  // Clear cart (simulate checkout)
+  // ✅ Checkout
   const checkout = () => {
     alert("Thank you for your purchase! (Simulated checkout)");
     setCart([]);
@@ -40,10 +56,13 @@ function App() {
       <NavbarComponent cartCount={cart.length} />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/products" element={<ProductsPage addToCart={addToCart} />} />
+        <Route
+          path="/products"
+          element={<ProductsPage products={products} addToCart={addToCart} />}
+        />
         <Route
           path="/products/:id"
-          element={<ProductDetailsPage addToCart={addToCart} />}
+          element={<ProductDetailsPage products={products} addToCart={addToCart} />}
         />
         <Route
           path="/cart"
@@ -55,13 +74,16 @@ function App() {
             />
           }
         />
-        <Route path="/contact" element={<ContactPage />} /> {/* ✅ New Contact route */}
+        <Route path="/contact" element={<ContactPage />} />
       </Routes>
     </Router>
   );
 }
 
 export default App;
+
+
+
 
 
 
